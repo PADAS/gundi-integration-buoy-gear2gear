@@ -4,6 +4,12 @@ from app.services.action_scheduler import CrontabSchedule, crontab_schedule
 from app.services.self_registration import register_integration_in_gundi
 
 
+@pytest.fixture(autouse=True)
+def no_type_description_setting(mocker):
+    # Each integration sets its own portal description; these tests cover the fallback.
+    mocker.patch("app.services.self_registration.INTEGRATION_TYPE_DESCRIPTION", None)
+
+
 @pytest.mark.asyncio
 async def test_register_integration_with_slug_setting(
     mocker,

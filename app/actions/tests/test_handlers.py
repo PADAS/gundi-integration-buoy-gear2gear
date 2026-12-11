@@ -435,3 +435,9 @@ class TestActionPullGearWithPolygonFiltering:
                     integration=integration_v2_gear2gear,
                     action_config=pull_config,
                 )
+
+
+def test_type_description_defaults_to_the_portal_text():
+    from app import settings
+
+    assert settings.INTEGRATION_TYPE_DESCRIPTION == "Fishing gear locations shared between two EarthRanger sites."
